@@ -1,0 +1,21 @@
+[Unit]
+Description=SM Team Gmail Farmer 2.0
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smgmailbot
+Group=smgmailbot
+WorkingDirectory=/opt/sm-team-gmail-farmer-2
+EnvironmentFile=/etc/sm-team-gmail-farmer-2.env
+ExecStart=/opt/sm-team-gmail-farmer-2/.venv/bin/python /opt/sm-team-gmail-farmer-2/app.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/sm-team-gmail-farmer-2
+
+[Install]
+WantedBy=multi-user.target
